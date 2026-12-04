@@ -1,6 +1,6 @@
 # RUDY Observatory — Angular pilot
 
-This local pilot covers Home → Semantic 3D Mapping → Dataset or Interactive Map, plus About and contact. It is not deployed. The UI uses a restrained editorial layout with an original schematic illustration, not map data or an official RMIT brand asset.
+This local pilot covers Home → Semantic 3D Mapping → Dataset or Interactive Map, plus About and contact. It is not deployed. The UI follows a plain research catalogue layout, with direct paths from the home page to the dataset and map. The earlier schematic is retained in source history.
 
 ## Run
 

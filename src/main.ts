@@ -18,10 +18,9 @@ class PageTitle extends TitleStrategy {
   imports: [RouterLink],
   template: `
     <ul class="output-list">
-      @for (output of project.outputs; track output.path; let i = $index) {
+      @for (output of project.outputs; track output.path) {
         <li>
-          <span class="row-index" aria-hidden="true">0{{i+1}}</span>
-          <div class="row-copy"><p class="label">{{output.type}}</p><h3><a [routerLink]="output.path">{{output.title}}</a></h3><p>{{output.description}}</p></div>
+          <div class="row-copy"><p class="resource-type">{{output.type}}</p><h3>{{output.title}}</h3><p>{{output.description}}</p></div>
           <a class="text-link row-link" [routerLink]="output.path">{{output.action}} <span aria-hidden="true">→</span></a>
         </li>
       }
@@ -32,28 +31,23 @@ class Outputs { readonly project = pilotProject; }
 @Component({
   imports: [RouterLink, Outputs],
   template: `
-    <section class="hero" aria-labelledby="home-title">
-      <div class="hero-content">
-        <p class="label"><span class="status-dot"></span> RMIT Urban Dynamics</p>
-        <h1 id="home-title">RUDY<br>Observatory</h1>
-        <p class="hero-summary">Datasets, models and visualisations from RMIT’s urban dynamics and digital-twin research.</p>
-        <a class="primary" routerLink="/project">Explore the pilot project <span aria-hidden="true">→</span></a>
-      </div>
-      <figure class="atlas">
-        <img src="atlas.svg" width="720" height="515" alt="" fetchpriority="high">
-        <figcaption><span>FIG. 01</span> <span>Greater Melbourne · illustration, not data</span></figcaption>
-      </figure>
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title">RUDY Observatory</h1>
+      <p>Find datasets and maps from RMIT Urban Dynamics research.</p>
     </section>
-    <section class="featured" aria-labelledby="pilot-title">
-      <div class="section-title"><p class="label">Project 01</p><h2 id="pilot-title"><a routerLink="/project">Semantic 3D mapping<br>for urban digital twins <span aria-hidden="true">↗</span></a></h2></div>
-      <div><p>{{project.summary}}</p><p class="feature-location">{{project.location}}</p></div>
-    </section>
-    <section class="resources" aria-labelledby="resources-title">
-      <div class="section-head"><h2 id="resources-title">Project outputs</h2><span>01 / 02</span></div>
-      <rudy-outputs />
-    </section>`
+    <div class="home-flow">
+      <section aria-labelledby="resources-title">
+        <div class="section-head"><h2 id="resources-title">Datasets and maps</h2></div>
+        <rudy-outputs />
+      </section>
+      <section class="home-project" aria-labelledby="project-title">
+        <h2 id="project-title">About the first project</h2>
+        <p>Semantic 3D Mapping for Urban Digital Twins studies how exposure to heat and fine-particle air pollution varies across Melbourne’s community sports facilities.</p>
+        <a class="text-link" routerLink="/project">Read about the project <span aria-hidden="true">→</span></a>
+      </section>
+    </div>`
 })
-class Home { readonly project = pilotProject; }
+class Home {}
 
 @Component({
   imports: [RouterLink, Outputs],
@@ -66,7 +60,7 @@ class Home { readonly project = pilotProject; }
       <section><h2>Why sports facilities?</h2><p>Community sports grounds are places where people exercise outdoors. The project uses these sites to study exposure to heat, fine-particle pollution (PM₂.₅), and events where the two occur together.</p><p>The Synthesised Environmental Exposure Database (SEED) brings these forms of exposure together for research on planning more climate-resilient facilities.</p><a class="text-link" [href]="sources.project" target="_blank" rel="noopener noreferrer">Read the original project page <span aria-hidden="true">↗</span></a></section>
       <aside class="facts"><dl><dt>Study area</dt><dd>{{project.location}}</dd><dt>Project lead</dt><dd>{{project.lead}}</dd><dt>Visualisation</dt><dd>{{project.mapContributor}}</dd></dl></aside>
     </div>
-    <section class="resources"><div class="section-head"><h2>Project outputs</h2><span>01 / 02</span></div><rudy-outputs /></section>`
+    <section class="resources"><div class="section-head"><h2>Project outputs</h2></div><rudy-outputs /></section>`
 })
 class Project { readonly project = pilotProject; readonly sources = sources; }
 
@@ -76,7 +70,7 @@ class Project { readonly project = pilotProject; readonly sources = sources; }
     <p class="crumb"><a routerLink="/">Observatory</a><span aria-hidden="true">/</span><a routerLink="/project">Project 01</a><span aria-hidden="true">/</span> Dataset</p>
     <section class="page-intro"><p class="label">Dataset · Air quality</p><h1>{{project.outputs[0].title}}</h1><p>A fine-particle air pollution dataset covering the Melbourne metropolitan area.</p><a class="primary" [href]="sources.dataset" target="_blank" rel="noopener noreferrer">Access dataset on AURIN <span aria-hidden="true">↗</span></a></section>
     <div class="split">
-      <section><h2>Access and reuse</h2><p>AURIN hosts the dataset. Use the catalogue record for download options, access conditions and citation guidance. This portal does not host a copy.</p><p>Check the catalogue or contact the project team before using the data for a new study. This pilot does not verify the observation dates, units, grid resolution or licence.</p><a class="text-link" routerLink="/map">See the companion 3D map <span aria-hidden="true">→</span></a></section>
+      <section><h2>Access and reuse</h2><p>AURIN hosts the dataset. Use the catalogue record for download options, access conditions and citation guidance. This portal does not host a copy.</p><p>Check the catalogue or contact the project team before using the data for a new study. For observation dates, grid resolution, units and licence terms, refer to the catalogue or the project team.</p><a class="text-link" routerLink="/map">See the companion 3D map <span aria-hidden="true">→</span></a></section>
       <aside class="facts"><dl><dt>Geographic coverage</dt><dd>Melbourne metropolitan area</dd><dt>Dataset lead</dt><dd>{{project.lead}}</dd><dt>Catalogue provider</dt><dd>Australian Urban Research Infrastructure Network</dd></dl></aside>
     </div>`
 })
@@ -124,6 +118,7 @@ class About { readonly project = pilotProject; readonly sources = sources; }
     <header class="masthead"><div class="wrap mast-inner">
       <a class="brand" routerLink="/"><img src="mark.svg" width="37" height="37" alt=""><span>RUDY <span class="brand-secondary">Observatory</span></span></a>
       <nav aria-label="Main navigation">
+        <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="selected" ariaCurrentWhenActive="page">Home</a>
         <a routerLink="/project" routerLinkActive="selected" ariaCurrentWhenActive="page">Project</a>
         <a routerLink="/dataset" routerLinkActive="selected" ariaCurrentWhenActive="page">Dataset</a>
         <a routerLink="/map" routerLinkActive="selected" ariaCurrentWhenActive="page">Map</a>

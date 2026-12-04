@@ -14,7 +14,7 @@ export const pilotProject = {
   mapContributor: 'Ryan Turner',
   summary: 'The project uses community sports facilities in Greater Melbourne to examine how exposure to heat and fine-particle air pollution varies across the city.',
   outputs: [
-    { title: 'High-resolution PM₂.₅ in Melbourne Metropolitan Area', type: 'Dataset', description: 'Fine-particle air pollution data for metropolitan Melbourne, catalogued by AURIN.', path: '/dataset', action: 'Dataset details' },
-    { title: '3D Urban Mapping for Regenerative Communities', type: 'Interactive map', description: 'Explore the research team’s 3D viewer and its heat and air-pollution layers.', path: '/map', action: 'Open map page' },
+    { title: 'High-resolution PM₂.₅ in Melbourne Metropolitan Area', type: 'Dataset', description: 'Fine-particle air pollution data for metropolitan Melbourne, catalogued by AURIN.', path: '/dataset', action: 'View dataset' },
+    { title: '3D Urban Mapping for Regenerative Communities', type: 'Interactive map', description: 'Explore the research team’s 3D viewer and its heat and air-pollution layers.', path: '/map', action: 'Open map' },
   ],
 } as const;

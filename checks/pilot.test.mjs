@@ -36,13 +36,13 @@ test('Desktop: home → project → dataset; public source and deep-link reload'
   try {
     await page.goto(base);
     await page.getByRole('heading', {name:'RUDY Observatory'}).waitFor();
-    const projectLink = page.getByRole('link', {name:'Explore the pilot project'});
+    const projectLink = page.getByRole('link', {name:'Read about the project'});
     assert.equal(await projectLink.isVisible(), true);
     await projectLink.focus();
     await projectLink.press('Enter');
     await page.waitForURL('**/#/project');
     await page.getByRole('heading', {name:'AI-Driven Semantic 3D Mapping for Urban Digital Twins'}).waitFor();
-    const datasetLink = page.getByRole('link', {name:'Dataset details'});
+    const datasetLink = page.getByRole('link', {name:'View dataset'});
     assert.equal(await datasetLink.isVisible(), true);
     await datasetLink.focus();
     await datasetLink.press('Enter');
@@ -67,7 +67,8 @@ test('Mobile: no horizontal overflow and map requests only after opt-in', async 
     await page.goto(base);
     await page.getByRole('heading', {name:'RUDY Observatory'}).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await page.getByRole('navigation').getByRole('link', {name:'Map'}).click();
+    assert.equal(await page.getByRole('navigation').getByRole('link', {name:'Home'}).getAttribute('aria-current'),'page');
+    await page.getByRole('link', {name:'Open map',exact:true}).click();
     const load = page.getByRole('button',{name:'Load interactive map'});
     await load.waitFor();
     assert.equal(mapRequested,0);
