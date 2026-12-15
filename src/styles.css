@@ -35,7 +35,16 @@ h3 { font-size: 1.12rem; line-height: 1.35; }
 .main:focus:not(:focus-visible) { outline: none; }
 .home-intro { max-width: 690px; padding-top: 44px; padding-bottom: 32px; }
 .home-intro p, .page-intro p:not(.label) { margin-top: 12px; max-width: 62ch; color: var(--text); font-size: 1.06rem; }
-.home-flow { max-width: 850px; }
+.card-section + .card-section { margin-top: 36px; }
+.card-section h2 { color: var(--green); font-size: 1.35rem; font-weight: 650; }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 14px 0 0; padding: 0; list-style: none; }
+.info-card { display: flex; flex-direction: column; min-height: 100%; padding: 22px 20px 18px; border: 1px solid var(--line); background: #fff; }
+.info-card h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.32; }
+.info-card h3 a { color: var(--ink); text-decoration-thickness: 1px; }
+.info-card p { margin-top: 12px; color: var(--text); font-size: .94rem; line-height: 1.45; }
+.info-card .card-lead { margin-top: 16px; font-size: .9rem; }
+.card-link { margin-top: auto; padding-top: 22px; font-size: .94rem; }
+.card-status, .info-card .card-status { margin-top: 18px; color: var(--green); font-size: .92rem; font-weight: 700; letter-spacing: .01em; }
 .section-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .output-list { margin: 0; padding: 0; list-style: none; }
 .output-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -44,16 +53,24 @@ h3 { font-size: 1.12rem; line-height: 1.35; }
 .row-copy p:not(.resource-type) { margin-top: 4px; color: var(--text); font-size: .94rem; }
 .text-link { font-weight: 620; }
 .row-link { font-size: .91rem; white-space: nowrap; }
-.home-project { max-width: 680px; padding-top: 26px; }
-.home-project p { margin-top: 8px; color: var(--text); }
-.home-project .text-link { display: inline-block; margin-top: 10px; }
+.row-status { color: var(--quiet); font-size: .91rem; font-weight: 650; white-space: nowrap; }
 .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding-top: 23px; font-size: .89rem; color: var(--quiet); }
 .page-intro { padding: 27px 0 24px; border-bottom: 1px solid var(--line); }
 .page-intro h1 { max-width: 29ch; overflow-wrap: anywhere; }
 .page-intro .label { margin-bottom: 4px; }
 .primary { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: #fff; font-weight: 650; font-size: .94rem; text-decoration: none; }
 .primary:hover { background: #103c30; color: #fff; }
-.page-intro .primary { margin-top: 15px; }
+.page-intro .primary, .page-intro .text-link { margin-top: 15px; }
+.page-intro .card-status { display: inline-block; margin: 0 0 8px; }
+.coming-facts { max-width: 360px; margin-top: 22px; }
+.access { margin-top: 26px; }
+.access > p, .access-note { max-width: 68ch; color: var(--text); }
+.access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.access-grid article { display: flex; flex-direction: column; align-items: flex-start; padding: 18px 16px; border: 1px solid var(--line); }
+.access-grid p { margin-top: 8px; color: var(--text); }
+.access-grid .primary, .access-grid .text-link { margin-top: 14px; }
+.access-note { margin-top: 12px; font-size: .94rem; }
+.access + .facts { margin-top: 18px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 40px; align-items: start; margin-top: 24px; }
 .split section p { margin: 8px 0 12px; color: var(--text); max-width: 65ch; }
 .split section h2:not(:first-child) { margin-top: 24px; }
@@ -79,12 +96,13 @@ h3 { font-size: 1.12rem; line-height: 1.35; }
   .mast-inner nav { gap: clamp(10px, 4.2vw, 24px); }
   .mast-inner nav a { font-size: .9rem; }
   .home-intro { padding: 29px 0 23px; }
+  .card-grid, .access-grid { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; gap: 20px; }
   .main { padding-bottom: 40px; }
 }
 @media (max-width: 510px) {
   .output-list li { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .page-intro { padding-top: 20px; }
-  .row-link { white-space: normal; }
+  .row-link, .row-status { white-space: normal; }
 }
 @media print { .mast-inner nav, .footer-links, .viewer-placeholder, .skip-link { display: none; } .wrap { width: 100%; } }

@@ -35,7 +35,7 @@ test('Desktop: home → project → dataset; public source and deep-link reload'
   page.on('pageerror', error => errors.push(error.message));
   try {
     await page.goto(base);
-    await page.getByRole('heading', {name:'RUDY Observatory'}).waitFor();
+    await page.getByRole('heading', {name:'RUDY Urban Portal'}).waitFor();
     const projectLink = page.getByRole('link', {name:'Read about the project'});
     assert.equal(await projectLink.isVisible(), true);
     await projectLink.focus();
@@ -65,7 +65,7 @@ test('Mobile: no horizontal overflow and map requests only after opt-in', async 
   });
   try {
     await page.goto(base);
-    await page.getByRole('heading', {name:'RUDY Observatory'}).waitFor();
+    await page.getByRole('heading', {name:'RUDY Urban Portal'}).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     assert.equal(await page.getByRole('navigation').getByRole('link', {name:'Home'}).getAttribute('aria-current'),'page');
     await page.getByRole('link', {name:'Open map',exact:true}).click();
