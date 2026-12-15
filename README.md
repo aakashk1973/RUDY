@@ -4,7 +4,7 @@ This local pilot covers Home → Semantic 3D Mapping → Dataset or Interactive 
 
 ## Run
 
-Use Node 22.22.3+, 24.15+, or 26.x. Open this folder in Cursor, then run:
+Use Node 22.22.3+, 24.15+, or 26.x. Open this folder in IDE, then run:
 
 ```sh
 npm ci
